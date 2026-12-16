@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="碧桂园水印" />
 <meta name="theme-color" content="#0b1120" />
-<title>碧桂园水印助手 v3.4 顶配版</title>
+<title>碧桂园水印助手 v3.2</title>
 <link id="faviconLink" rel="icon" type="image/png" href="" />
 <link id="appleIconLink" rel="apple-touch-icon" href="" />
 <link id="manifestLink" rel="manifest" href="" />
@@ -25,12 +25,12 @@
   }
   .app-wrap { max-width: 540px; margin: 0 auto; }
   .preview-section { background: var(--card); border-bottom: 1px solid var(--surface); padding: 12px 14px 14px; }
-  .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .img-info { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .img-info { font-size: 12px; color: var(--muted); }
+  .header-actions { display: flex; gap: 6px; }
   .mini-btn { font-size: 12px; color: #cbd5e1; background: var(--surface); padding: 4px 10px; border-radius: 14px; border: none; cursor: pointer; }
-  .mini-btn.share { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
   .mini-btn.primary { background: #0369a1; color: #fff; }
+  .mini-btn.share { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
   .canvas-box { display: flex; justify-content: center; align-items: center; background: #020617; border-radius: 10px; overflow: hidden; min-height: 200px; border: 1px solid var(--surface); }
   #wmCanvas { display: block; max-width: 100%; max-height: 320px; }
   .thumb-bar { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
@@ -65,15 +65,15 @@
   .row-2 { display: flex; gap: 10px; }
   .input-box { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
   .input-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-  .picker-input { width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 14px; font-weight: 600; outline: none; font-family: inherit; color-scheme: dark; }
+  .native-picker { width: 100%; background: transparent; border: none; color: #f8fafc; font-size: 14px; font-weight: 600; outline: none; font-family: inherit; color-scheme: dark; }
   .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .pill { font-size: 12px; background: var(--surface); color: #cbd5e1; padding: 5px 11px; border-radius: 16px; border: 1px solid var(--border); cursor: pointer; }
-  .pill.addr { background: rgba(2, 132, 199, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pill.role { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.35); color: #fde047; }
   .textarea-field, .input-field { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 14px; color: #f8fafc; outline: none; font-family: inherit; }
-  .textarea-field::placeholder, .input-field::placeholder { color: #64748b; font-size: 13px; }
   .textarea-field { min-height: 54px; resize: vertical; }
   .input-field { height: 42px; }
+  .saved-addrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .addr-pill { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 4px 10px; font-size: 12px; color: #7dd3fc; cursor: pointer; }
   .input-group { margin-top: 12px; }
   .field-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .code-input-row { display: flex; gap: 8px; }
@@ -81,9 +81,9 @@
   .inline-btn.accent { background: #0369a1; color: #fff; }
   .sub-tip { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
   .sec-btn { flex: 1; height: 40px; border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--surface); color: #e2e8f0; border: 1px solid var(--border); cursor: pointer; }
+  .sec-btn.warn { color: #fca5a5; border-color: #7f1d1d; }
   .sec-btn.success { background: #059669; color: #fff; border: none; }
   .sec-btn.wx { background: #07c160; color: #fff; border: none; }
-  .sec-btn.danger { background: rgba(220, 38, 38, 0.16); color: #f87171; border: 1px solid rgba(220, 38, 38, 0.35); }
   .slider-header { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
   .accent-val { color: var(--primary-light); font-weight: 600; }
   input[type="range"] { width: 100%; accent-color: var(--primary); }
@@ -99,9 +99,9 @@
   .collage-btn { width: 100%; margin-top: 14px; height: 44px; border-radius: 9px; border: none; background: linear-gradient(135deg, #059669, #0284c7); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
   .collage-preview-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--surface); }
   .collage-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
-  .saved-addr-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; background: var(--surface); border-radius: 8px; margin-top: 8px; font-size: 13px; color: #e2e8f0; }
-  .saved-addr-text { flex: 1; word-break: break-all; cursor: pointer; }
-  .addr-del-btn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: none; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+  .addr-manage-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--surface); font-size: 13px; color: #cbd5e1; }
+  .del-btn { color: #f87171; background: none; border: none; font-size: 12px; cursor: pointer; padding: 4px 8px; }
+  .share-banner { background: linear-gradient(135deg, rgba(2,132,199,0.18), rgba(16,185,129,0.14)); border: 1px solid rgba(56,189,248,0.35); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
   .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--surface); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); z-index: 90; }
   .bottom-inner { max-width: 540px; margin: 0 auto; display: flex; gap: 8px; }
   .save-btn { height: 46px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
@@ -117,7 +117,7 @@
   .modal-wx { background: #07c160; color: #fff; }
   .modal-dl { background: var(--primary); color: #fff; }
   .modal-close { background: var(--surface); color: #e2e8f0; border: 1px solid var(--border); }
-  .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(15, 23, 42, 0.95); color: #fff; border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; font-size: 13px; z-index: 300; display: none; text-align: center; max-width: 86vw; line-height: 1.5; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+  .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(15, 23, 42, 0.94); color: #fff; border: 1px solid var(--border); padding: 10px 18px; border-radius: 10px; font-size: 14px; z-index: 300; display: none; text-align: center; max-width: 82vw; line-height: 1.4; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -127,8 +127,8 @@
     <div class="preview-header">
       <span class="img-info" id="imgInfo">演示底图 · 请选择照片</span>
       <div class="header-actions">
-        <button class="mini-btn hidden" id="btnClear" onclick="clearPhotos()">清空</button>
         <button class="mini-btn share" onclick="copyShareConfigLink()">🔗 分享配置</button>
+        <button class="mini-btn hidden" id="btnClear" onclick="clearPhotos()">清空</button>
         <button class="mini-btn primary" onclick="openPreviewModal()">全屏看图</button>
       </div>
     </div>
@@ -138,6 +138,7 @@
       <button class="action-btn choose-btn" onclick="document.getElementById('photoInput').click()">📷 选照片 / 多选拍照</button>
       <button class="action-btn code-btn" onclick="randomizeCode()">🎲 换防伪码</button>
       <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
+      <input type="file" id="logoInput" accept="image/*" class="hidden" />
     </div>
   </div>
 
@@ -171,24 +172,24 @@
     <div class="card">
       <div class="card-title-row">
         <div class="card-title">打卡日期与时间</div>
-        <button class="link-btn" onclick="syncNowTime(true)">同步当前时间</button>
+        <button class="link-btn" onclick="syncNowTime()">同步当前时间</button>
       </div>
       <div class="row-2">
         <div class="input-box">
           <span class="input-label">日期 (<span id="weekdayLabel">星期一</span>)</span>
-          <input type="date" id="dateInput" class="picker-input" />
+          <input type="date" id="dateInput" class="native-picker" />
         </div>
         <div class="input-box">
           <span class="input-label">时间</span>
-          <input type="time" id="timeInput" class="picker-input" />
+          <input type="time" id="timeInput" class="native-picker" />
         </div>
       </div>
       <div class="quick-row">
-        <button class="pill" onclick="shiftMinutes(-5)">-5分</button>
-        <button class="pill" onclick="shiftMinutes(-1)">-1分</button>
-        <button class="pill" onclick="shiftMinutes(1)">+1分</button>
-        <button class="pill" onclick="shiftMinutes(2)">+2分</button>
-        <button class="pill" onclick="shiftMinutes(5)">+5分</button>
+        <button class="pill" onclick="adjustMinute(-5)">-5分</button>
+        <button class="pill" onclick="adjustMinute(-1)">-1分</button>
+        <button class="pill" onclick="adjustMinute(1)">+1分</button>
+        <button class="pill" onclick="adjustMinute(2)">+2分</button>
+        <button class="pill" onclick="adjustMinute(5)">+5分</button>
       </div>
     </div>
 
@@ -197,12 +198,12 @@
         <div class="card-title">打卡地点与天气</div>
         <button class="link-btn" onclick="saveCurrentAddress()">+ 存为常用</button>
       </div>
-      <textarea id="addressInput" class="textarea-field" placeholder="请输入打卡地点" maxlength="100"></textarea>
-      <div class="quick-row" id="addrQuickPills"></div>
+      <textarea id="addressInput" class="textarea-field" placeholder="输入详细地址" maxlength="100"></textarea>
+      <div class="saved-addrs" id="savedAddrsPills"></div>
       <div class="input-group" id="weatherGroup">
         <span class="field-label">实时天气行（默认关闭，点右侧获取并开启显示）</span>
         <div class="code-input-row">
-          <input type="text" id="weatherInput" class="input-field" placeholder="如：晴 5°C 北风2级 体感3°C" />
+          <input type="text" id="weatherInput" class="input-field" placeholder="如：晴 6°C 北风2级 体感4°C" />
           <button class="inline-btn accent" id="btnFetchWeather" onclick="fetchRealtimeWeather()">🌤️ 获取天气</button>
         </div>
       </div>
@@ -253,7 +254,7 @@
       </div>
       <button class="collage-btn" onclick="generateCollage()">🧩 一键生成拼图汇报</button>
       <div class="collage-preview-box hidden" id="collageResultBox">
-        <span class="field-label" style="color:#4ade80;">✅ 拼图已生成：</span>
+        <span class="field-label" style="color:#4ade80;">✅ 拼图已生成（可直接分享发微信或保存）：</span>
         <img id="collageResultImg" class="collage-img" alt="拼图汇报" />
         <div class="row-2" style="margin-top:10px;">
           <button class="sec-btn wx" onclick="shareCollageImage()">📤 发微信</button>
@@ -275,22 +276,19 @@
       </div>
       <p class="sub-tip" style="margin-top:8px;">切换水印到右侧时，防伪角标会自动避让到左侧，绝不重叠。</p>
     </div>
-
     <div class="card">
       <div class="card-title">碧桂园服务官标管理</div>
       <p class="sub-tip">默认内置高清矢量“碧桂园服务”官标（带纯白贴纸描边）。也可上传透明 PNG 永久替换。</p>
       <div class="row-2" style="margin-top: 10px;">
         <button class="sec-btn" onclick="document.getElementById('logoInput').click()">📁 上传自定义 Logo</button>
-        <button class="sec-btn danger hidden" id="btnResetLogo" onclick="resetCustomLogo()">恢复默认官标</button>
-        <input type="file" id="logoInput" accept="image/*" class="hidden" />
+        <button class="sec-btn warn hidden" id="btnResetLogo" onclick="resetLogo()">恢复内置官标</button>
       </div>
     </div>
-
     <div class="card">
-      <div class="card-title">水印细节调整</div>
+      <div class="card-title">水印细节与画质档位</div>
       <div style="margin-bottom: 10px;">
         <div class="slider-header"><span>水印整体缩放比例</span><span class="accent-val" id="scaleVal">100%</span></div>
-        <input type="range" id="scaleRange" min="65" max="140" value="100" />
+        <input type="range" id="scaleInput" min="65" max="140" value="100" />
       </div>
       <div class="input-group">
         <span class="field-label">右下角 14 位防伪码</span>
@@ -300,57 +298,42 @@
         </div>
       </div>
       <div class="switch-row">
-        <div class="switch-text">
-          <span>微信极速画质（导出更轻快）</span>
-          <span class="s-sub">限制长边 1600px，发群清晰不糊且体积小 70%</span>
-        </div>
-        <label class="toggle"><input type="checkbox" id="swWxFast" /><span class="toggle-slider"></span></label>
+        <div class="switch-text"><span>微信极速画质 (1080P)</span><span class="s-sub">发群秒传不卡顿；关闭则导出原始高分辨率</span></div>
+        <label class="toggle"><input type="checkbox" id="swFastQuality" /><span class="toggle-slider"></span></label>
       </div>
-      <div class="switch-row"><span>显示“碧桂园服务”官标</span><label class="toggle"><input type="checkbox" id="swShowLogo" checked /><span class="toggle-slider"></span></label></div>
-      <div class="switch-row"><span>官标纯白贴纸描边</span><label class="toggle"><input type="checkbox" id="swLogoOutline" checked /><span class="toggle-slider"></span></label></div>
+      <div class="switch-row"><span>显示“碧桂园服务”官标</span><label class="toggle"><input type="checkbox" id="swShowLogo" /><span class="toggle-slider"></span></label></div>
+      <div class="switch-row"><span>官标纯白贴纸描边</span><label class="toggle"><input type="checkbox" id="swLogoOutline" /><span class="toggle-slider"></span></label></div>
       <div class="switch-row"><span>显示天气行</span><label class="toggle"><input type="checkbox" id="swShowWeather" /><span class="toggle-slider"></span></label></div>
-      <div class="switch-row"><span>显示底部“今日水印相机已验证”</span><label class="toggle"><input type="checkbox" id="swShowVerify" checked /><span class="toggle-slider"></span></label></div>
-      <div class="switch-row"><span>显示角落防伪标</span><label class="toggle"><input type="checkbox" id="swShowCorner" checked /><span class="toggle-slider"></span></label></div>
+      <div class="switch-row"><span>显示底部“今日水印相机已验证”</span><label class="toggle"><input type="checkbox" id="swShowVerifyBar" /><span class="toggle-slider"></span></label></div>
+      <div class="switch-row"><span>显示角落防伪标</span><label class="toggle"><input type="checkbox" id="swShowCorner" /><span class="toggle-slider"></span></label></div>
     </div>
   </div>
 
   <!-- Tab 3: 团队/记忆 -->
   <div class="panel" id="panel3">
-    <div class="card">
-      <div class="card-title">添加到手机桌面（像真 App 一样用）</div>
-      <p class="sub-tip">在手机浏览器（如 Via / Chrome / Safari）打开本页并点 <b>“添加到主屏幕”</b>，桌面就会出现碧桂园专属图标，点开全屏隐藏网址栏。</p>
+    <div class="share-banner">
+      <div class="card-title" style="border-left-color:#10b981;">一键分享配置给同事</div>
+      <p class="sub-tip" style="color:#cbd5e1; margin-bottom:10px;">把你当前设好的地点、模板、巡检事项和水印位置打包成专属链接发到工作群，同事点开直接自动填好，选照片就能存！</p>
+      <button class="sec-btn success" style="width:100%;" onclick="copyShareConfigLink()">🔗 复制专属配置链接发群</button>
     </div>
-
     <div class="card">
-      <div class="card-title">一键分享配置（快速同步多设备）</div>
-      <p class="sub-tip">把当前地点、模板、巡检岗和样式打包成专属链接，复制到另一台手机打开就能自动还原配置。</p>
-      <div class="row-2" style="margin-top: 10px;">
-        <button class="sec-btn success" onclick="copyShareConfigLink()">🔗 复制专属配置链接</button>
-      </div>
+      <div class="card-title">添加到手机桌面（支持一键发微信）</div>
+      <p class="sub-tip">在手机自带浏览器（Chrome / Safari / 系统浏览器）打开本页并点 <b>“添加到主屏幕”</b>，不仅像真 App 一样全屏运行，点底部 <b>“📤 发微信”</b> 还能直接唤起系统分享面板，选微信直接发给群或好友！</p>
     </div>
-
-    <div class="card">
-      <div class="card-title-row">
-        <div class="card-title">常用地点管理</div>
-        <button class="link-btn" onclick="saveCurrentAddress()">+ 保存当前地点</button>
-      </div>
-      <p class="sub-tip">点击地点即可快速切换，支持永久保存在本机。</p>
-      <div id="savedAddrList"></div>
-    </div>
-
     <div class="card">
       <div class="card-title">本地记忆与批量设置</div>
       <div class="switch-row" style="border-top:none;">
-        <div class="switch-text"><span>打开网页自动同步当前时间</span><span class="s-sub">关闭则记住上次手动设置的日期和时间</span></div>
-        <label class="toggle"><input type="checkbox" id="swAutoSync" checked /><span class="toggle-slider"></span></label>
+        <div class="switch-text"><span>打开网页自动同步当前时间</span><span class="s-sub">关闭则永久记住上次手动设置的日期和时间</span></div>
+        <label class="toggle"><input type="checkbox" id="swAutoSyncTime" /><span class="toggle-slider"></span></label>
       </div>
       <div class="switch-row">
         <div class="switch-text"><span>切下一张时自动递增时间 (+1~3分)</span><span class="s-sub">批量处理多张照片时自动顺延时间并更换防伪码</span></div>
-        <label class="toggle"><input type="checkbox" id="swAutoIncNext" checked /><span class="toggle-slider"></span></label>
+        <label class="toggle"><input type="checkbox" id="swAutoIncrement" /><span class="toggle-slider"></span></label>
       </div>
-      <div class="row-2" style="margin-top: 12px;">
-        <button class="sec-btn danger" onclick="resetAllConfig()">♻️ 重置所有默认设置</button>
-      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">常用地点管理</div>
+      <div id="addrManageList"></div>
     </div>
   </div>
 </div>
@@ -364,10 +347,10 @@
 </div>
 
 <div class="modal" id="previewModal" onclick="if(event.target===this) closePreviewModal()">
-  <div class="modal-tip" id="modalTip">📱 微信内请【长按下方图片】-> 点击【保存图片】或【发送给朋友】</div>
+  <div class="modal-tip" id="modalTip">📱 微信内请【长按下方图片】-> 点击【发送给朋友】或【保存图片】</div>
   <img id="modalImg" class="modal-img" alt="高清预览" />
   <div class="modal-actions">
-    <button class="modal-btn modal-wx" onclick="triggerModalShare()">📤 发微信</button>
+    <button class="modal-btn modal-wx" onclick="triggerModalShare()">📤 唤起分享</button>
     <button class="modal-btn modal-dl" onclick="triggerModalDownload()">💾 下载文件</button>
     <button class="modal-btn modal-close" onclick="closePreviewModal()">关闭</button>
   </div>
@@ -375,10 +358,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = 'bgy_wm_pro_v34';
-const ADDR_STORAGE_KEY = 'bgy_wm_pro_addrs_v1';
-const LOGO_STORAGE_KEY = 'bgy_wm_pro_logo_v1';
-const DEFAULT_ADDR = '河北省石家庄市晋州市晋州镇碧桂园三期枫景苑';
+const STORAGE_KEY = 'bgy_wm_web_config_v3';
+const ADDR_STORAGE_KEY = 'bgy_wm_web_addrs_v1';
+const LOGO_STORAGE_KEY = 'bgy_wm_web_custom_logo_v1';
 const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 const ROLE_PRESETS = {
   order: { person: '秩序维护部 · 巡逻岗', note: '园区重点区域秩序与消防安全巡查' },
@@ -386,14 +368,30 @@ const ROLE_PRESETS = {
   eng:   { person: '工程维修部 · 运维岗', note: '设施设备日常巡检与维护保养' },
   cs:    { person: '客户服务部 · 物业管家', note: '楼栋管家日常巡楼与业主服务回访' }
 };
+const state = {
+  activeTab: 0, photoList: [], currentIndex: 0, customLogoImg: null,
+  lastExportDataUrl: '', collageLayout: 'grid2', collageDataUrl: '',
+  savedAddresses: ['河北省石家庄市晋州市晋州镇碧桂园三期枫景苑'],
+  config: {
+    template: 'classic', position: 'bl', date: '2026-11-30', time: '08:15',
+    address: '河北省石家庄市晋州市晋州镇碧桂园三期枫景苑',
+    weather: '晴 5°C 北风2级 体感3°C',
+    patrolPerson: '环境班组 · 物业巡检', patrolNote: '日常秩序与环境卫生晨检',
+    verifyCode: 'Y2HDBXDTTPKUCW', scale: 100, fastQuality: false,
+    showLogo: true, logoOutline: true, showWeather: false,
+    showVerifyBar: true, showCorner: true, autoSyncTime: true, autoIncrement: true
+  }
+};
 
 function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 function getNowDateTime() {
   const d = new Date();
-  return {
-    date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
-    time: `${pad2(d.getHours())}:${pad2(d.getMinutes())}`
-  };
+  return { date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, time: `${pad2(d.getHours())}:${pad2(d.getMinutes())}` };
+}
+function getWeekday(dateStr) {
+  if (!dateStr) return '星期一';
+  const p = dateStr.split('-').map(Number);
+  return p.length === 3 ? (WEEKDAYS[new Date(p[0], p[1] - 1, p[2]).getDay()] || '星期一') : '星期一';
 }
 function genVerifyCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -401,171 +399,11 @@ function genVerifyCode() {
   for (let i = 0; i < 14; i++) out += chars[Math.floor(Math.random() * chars.length)];
   return out;
 }
-
-function getDefaultConfig() {
-  const now = getNowDateTime();
-  return {
-    template: 'classic',
-    position: 'bl',
-    date: now.date,
-    time: now.time,
-    address: DEFAULT_ADDR,
-    weather: '',
-    patrolPerson: '环境班组 · 物业巡检',
-    patrolNote: '日常秩序与环境卫生晨检',
-    verifyCode: genVerifyCode(),
-    scale: 100,
-    wxFastMode: false,
-    showLogo: true,
-    logoOutline: true,
-    showWeather: false,
-    showVerifyBar: true,
-    showCorner: true,
-    autoSyncOnOpen: true,
-    autoIncNext: true,
-    collageInc: true
-  };
-}
-
-const state = {
-  activeTab: 0,
-  photoList: [],
-  currentIndex: 0,
-  lastExportDataUrl: '',
-  collageLayout: 'grid2',
-  collageDataUrl: '',
-  savedAddrs: [DEFAULT_ADDR],
-  customLogoImg: null,
-  config: getDefaultConfig()
-};
-
-function showToast(msg, ms = 2200) {
+function showToast(msg, ms = 2000) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.style.display = 'block';
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => { el.style.display = 'none'; }, ms);
-}
-
-function parseDateParts(dateStr) {
-  if (!dateStr) return null;
-  const parts = dateStr.trim().split(/[-/.年月日\s]+/).filter(Boolean).map(Number);
-  if (parts.length >= 3 && parts[0] >= 2000 && parts[1] >= 1 && parts[1] <= 12 && parts[2] >= 1 && parts[2] <= 31) {
-    return parts;
-  }
-  return null;
-}
-
-function getWeekday(dateStr) {
-  const p = parseDateParts(dateStr);
-  if (!p) return '';
-  const d = new Date(p[0], p[1] - 1, p[2]);
-  return isNaN(d.getTime()) ? '' : (WEEKDAYS[d.getDay()] || '');
-}
-
-function formatDateDot(dateStr) {
-  const p = parseDateParts(dateStr);
-  if (p) return `${p[0]}.${pad2(p[1])}.${pad2(p[2])}`;
-  return (dateStr || '').trim() || '2026.01.01';
-}
-
-function addMinutesToDateTime(dateStr, timeStr, deltaMin) {
-  const p = parseDateParts(dateStr);
-  const t = (timeStr || '08:00').split(':').map(Number);
-  const d = p ? new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0) : new Date();
-  d.setMinutes(d.getMinutes() + deltaMin);
-  return {
-    date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
-    time: `${pad2(d.getHours())}:${pad2(d.getMinutes())}`
-  };
-}
-
-function saveStateToStorage() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.config));
-    localStorage.setItem(ADDR_STORAGE_KEY, JSON.stringify(state.savedAddrs));
-  } catch (e) {}
-}
-
-function loadStateFromStorage() {
-  try {
-    const rawCfg = localStorage.getItem(STORAGE_KEY);
-    if (rawCfg) {
-      const parsed = JSON.parse(rawCfg);
-      state.config = { ...getDefaultConfig(), ...parsed };
-    }
-    const rawAddrs = localStorage.getItem(ADDR_STORAGE_KEY);
-    if (rawAddrs) {
-      const arr = JSON.parse(rawAddrs);
-      if (Array.isArray(arr) && arr.length) state.savedAddrs = arr;
-    }
-    const rawLogo = localStorage.getItem(LOGO_STORAGE_KEY);
-    if (rawLogo) {
-      const img = new Image();
-      img.onload = () => { state.customLogoImg = img; document.getElementById('btnResetLogo').classList.remove('hidden'); renderPreview(); };
-      img.src = rawLogo;
-    }
-  } catch (e) {}
-
-  // 从分享链接参数恢复配置 (?cfg=...)
-  try {
-    const params = new URLSearchParams(location.search);
-    const cfgParam = params.get('cfg');
-    if (cfgParam) {
-      const jsonStr = decodeURIComponent(escape(atob(cfgParam.replace(/-/g, '+').replace(/_/g, '/'))));
-      const shared = JSON.parse(jsonStr);
-      if (shared && typeof shared === 'object') {
-        if (shared.address) {
-          state.config.address = shared.address;
-          if (!state.savedAddrs.includes(shared.address)) state.savedAddrs.unshift(shared.address);
-        }
-        ['template', 'position', 'patrolPerson', 'patrolNote', 'scale', 'showLogo', 'logoOutline', 'showVerifyBar', 'showCorner'].forEach(k => {
-          if (shared[k] !== undefined) state.config[k] = shared[k];
-        });
-        saveStateToStorage();
-        setTimeout(() => showToast('✅ 已自动导入分享的配置'), 300);
-      }
-    }
-  } catch (e) {}
-
-  if (state.config.autoSyncOnOpen) {
-    const now = getNowDateTime();
-    state.config.date = now.date;
-    state.config.time = now.time;
-  }
-}
-
-function copyShareConfigLink() {
-  const payload = {
-    template: state.config.template,
-    position: state.config.position,
-    address: state.config.address,
-    patrolPerson: state.config.patrolPerson,
-    patrolNote: state.config.patrolNote,
-    scale: state.config.scale,
-    showLogo: state.config.showLogo,
-    logoOutline: state.config.logoOutline,
-    showVerifyBar: state.config.showVerifyBar,
-    showCorner: state.config.showCorner
-  };
-  try {
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    const baseUrl = location.origin + location.pathname;
-    const shareUrl = `${baseUrl}?cfg=${encoded}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareUrl).then(() => showToast('✅ 配置分享链接已复制！')).catch(() => fallbackCopy(shareUrl));
-    } else fallbackCopy(shareUrl);
-  } catch (e) {
-    showToast('生成链接失败，请重试');
-  }
-}
-
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); showToast('✅ 配置分享链接已复制！'); }
-  catch (e) { prompt('请手动复制以下配置链接：', text); }
-  document.body.removeChild(ta);
 }
 
 function initPwaIcons() {
@@ -592,165 +430,83 @@ function initPwaIcons() {
   } catch (e) {}
 }
 
-function syncNowTime(toastFlag) {
-  const now = getNowDateTime();
-  state.config.date = now.date;
-  state.config.time = now.time;
-  saveStateToStorage(); syncUI(); renderPreview();
-  if (toastFlag) showToast('✅ 已同步当前时间：' + now.time, 1400);
-}
-
-function shiftMinutes(delta) {
-  const res = addMinutesToDateTime(state.config.date, state.config.time, delta);
-  state.config.date = res.date;
-  state.config.time = res.time;
-  saveStateToStorage(); syncUI(); renderPreview();
-}
-
-function saveCurrentAddress() {
-  const addr = (state.config.address || '').trim();
-  if (!addr) { showToast('请先输入打卡地点'); return; }
-  state.savedAddrs = [addr, ...state.savedAddrs.filter(a => a !== addr)].slice(0, 12);
-  saveStateToStorage(); renderAddrLists(); showToast('✅ 已存入常用地点', 1400);
-}
-
-function selectSavedAddress(addr) {
-  state.config.address = addr;
-  saveStateToStorage(); syncUI(); renderPreview();
-  showToast('已切换地点', 1000);
-}
-
-function deleteSavedAddress(idx) {
-  state.savedAddrs.splice(idx, 1);
-  if (state.savedAddrs.length === 0) state.savedAddrs.push(DEFAULT_ADDR);
-  saveStateToStorage(); renderAddrLists(); showToast('已移除该常用地点', 1200);
-}
-
-function renderAddrLists() {
-  const quickBox = document.getElementById('addrQuickPills');
-  quickBox.innerHTML = '';
-  state.savedAddrs.forEach(addr => {
-    const btn = document.createElement('button');
-    btn.className = 'pill addr'; btn.type = 'button'; btn.textContent = addr;
-    btn.onclick = () => selectSavedAddress(addr);
-    quickBox.appendChild(btn);
-  });
-
-  const mgrBox = document.getElementById('savedAddrList');
-  mgrBox.innerHTML = '';
-  state.savedAddrs.forEach((addr, idx) => {
-    const row = document.createElement('div'); row.className = 'saved-addr-item';
-    const txt = document.createElement('span'); txt.className = 'saved-addr-text'; txt.textContent = addr;
-    txt.onclick = () => { selectSavedAddress(addr); switchTab(0); };
-    const del = document.createElement('button'); del.className = 'addr-del-btn'; del.type = 'button'; del.textContent = '删除';
-    del.onclick = () => deleteSavedAddress(idx);
-    row.appendChild(txt); row.appendChild(del); mgrBox.appendChild(row);
-  });
-}
-
-function weatherCodeToText(code) {
-  if (code === 0) return '晴';
-  if (code <= 3) return '多云';
-  if (code === 45 || code === 48) return '雾';
-  if (code >= 51 && code <= 57) return '毛毛雨';
-  if (code >= 61 && code <= 67) return '雨';
-  if (code >= 71 && code <= 77) return '雪';
-  if (code >= 80 && code <= 82) return '阵雨';
-  if (code >= 95) return '雷阵雨';
-  return '阴';
-}
-
-function windDegToDir(deg) {
-  const dirs = ['北风', '东北风', '东风', '东南风', '南风', '西南风', '西风', '西北风'];
-  return dirs[Math.round(((deg % 360) / 45)) % 8];
-}
-
-function windSpeedToLevel(kmh) {
-  if (kmh < 1) return '0级';
-  if (kmh < 6) return '1级';
-  if (kmh < 12) return '2级';
-  if (kmh < 20) return '3级';
-  if (kmh < 29) return '4级';
-  if (kmh < 39) return '5级';
-  if (kmh < 50) return '6级';
-  return '7级+';
-}
-
-async function queryOpenMeteo(lat, lon) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&timezone=auto`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error('API Error');
-  const data = await resp.json();
-  const cur = data.current;
-  const cond = weatherCodeToText(cur.weather_code);
-  const temp = Math.round(cur.temperature_2m);
-  const feel = Math.round(cur.apparent_temperature);
-  const dir = windDegToDir(cur.wind_direction_10m);
-  const lvl = windSpeedToLevel(cur.wind_speed_10m);
-  return `${cond} ${temp}°C ${dir}${lvl} 体感${feel}°C`;
-}
-
-async function fetchRealtimeWeather() {
-  const btn = document.getElementById('btnFetchWeather');
-  if (btn.disabled) return;
-  btn.textContent = '获取中...'; btn.disabled = true;
-
-  const finish = (text) => {
-    state.config.weather = text;
-    state.config.showWeather = true;
-    saveStateToStorage(); syncUI(); renderPreview();
-    btn.textContent = '🌤️ 获取天气'; btn.disabled = false;
-    showToast('✅ 实时天气已更新并开启显示', 1800);
-  };
-
-  // 默认坐标：晋州市 (38.03, 115.04)，优先尝试浏览器定位，超时或拒绝则直接取默认坐标
-  const getCoords = () => new Promise(resolve => {
-    if (!navigator.geolocation) { resolve({ lat: 38.03, lon: 115.04 }); return; }
-    let settled = false;
-    const timer = setTimeout(() => { if (!settled) { settled = true; resolve({ lat: 38.03, lon: 115.04 }); } }, 2800);
-    navigator.geolocation.getCurrentPosition(
-      pos => { if (!settled) { settled = true; clearTimeout(timer); resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }); } },
-      () => { if (!settled) { settled = true; clearTimeout(timer); resolve({ lat: 38.03, lon: 115.04 }); } },
-      { timeout: 2500, maximumAge: 600000 }
-    );
-  });
-
+function loadSavedState() {
   try {
-    const { lat, lon } = await getCoords();
-    const wText = await queryOpenMeteo(lat, lon);
-    finish(wText);
-  } catch (e) {
-    btn.textContent = '🌤️ 获取天气'; btn.disabled = false;
-    showToast('网络波动获取失败，请重试或手动填写', 2200);
-  }
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved) Object.assign(state.config, saved);
+    if (state.config.autoSyncTime) { const now = getNowDateTime(); state.config.date = now.date; state.config.time = now.time; }
+    const addrs = JSON.parse(localStorage.getItem(ADDR_STORAGE_KEY) || 'null');
+    if (Array.isArray(addrs) && addrs.length) state.savedAddresses = addrs;
+    const cfgParam = new URLSearchParams(location.search).get('cfg');
+    if (cfgParam) {
+      const shared = JSON.parse(decodeURIComponent(escape(atob(cfgParam))));
+      if (shared && typeof shared === 'object') {
+        Object.assign(state.config, shared);
+        if (shared.address && !state.savedAddresses.includes(shared.address)) {
+          state.savedAddresses.unshift(shared.address);
+          localStorage.setItem(ADDR_STORAGE_KEY, JSON.stringify(state.savedAddresses.slice(0, 8)));
+        }
+        persistConfig();
+        setTimeout(() => showToast('✅ 已自动加载群分享的水印配置！', 2600), 300);
+      }
+    }
+    const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+    if (savedLogo) {
+      const img = new Image();
+      img.onload = () => { state.customLogoImg = img; document.getElementById('btnResetLogo').classList.remove('hidden'); renderPreview(); };
+      img.src = savedLogo;
+    }
+  } catch (e) {}
+}
+function persistConfig() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.config)); } catch (e) {} }
+
+function copyShareConfigLink() {
+  const c = state.config;
+  const payload = { template: c.template, position: c.position, address: c.address, patrolPerson: c.patrolPerson, patrolNote: c.patrolNote, scale: c.scale, showLogo: c.showLogo, showWeather: c.showWeather, showVerifyBar: c.showVerifyBar, showCorner: c.showCorner };
+  const shareUrl = `${location.origin}${location.pathname}?cfg=${encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(payload)))))}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(() => showToast('🔗 专属配置链接已复制！直接粘贴发微信群即可', 2600)).catch(() => fallbackCopy(shareUrl));
+  } else fallbackCopy(shareUrl);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  showToast('🔗 专属配置链接已复制！直接粘贴发微信群即可', 2600);
+}
+
+function wmoToText(code) {
+  if (code === 0) return '晴'; if (code <= 2) return '多云'; if (code === 3) return '阴';
+  if (code === 45 || code === 48) return '雾'; if (code >= 51 && code <= 55) return '毛毛雨';
+  if (code >= 61 && code <= 65) return '雨'; if (code >= 71 && code <= 77) return '雪';
+  if (code >= 80 && code <= 82) return '阵雨'; if (code >= 95) return '雷阵雨'; return '多云';
+}
+function windDirToText(deg) { return ['北风', '东北风', '东风', '东南风', '南风', '西南风', '西风', '西北风'][Math.round(((deg % 360) / 45)) % 8]; }
+function windSpeedToLevel(kmh) {
+  const ms = kmh / 3.6, limits = [0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8];
+  for (let i = 0; i < limits.length; i++) if (ms < limits[i]) return i + '级'; return '9级+';
+}
+async function fetchRealtimeWeather() {
+  const btn = document.getElementById('btnFetchWeather'); btn.textContent = '获取中...'; btn.disabled = true;
+  let lat = 38.0276, lon = 114.9897;
+  try {
+    if (navigator.geolocation) {
+      const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 3500 }));
+      lat = pos.coords.latitude; lon = pos.coords.longitude;
+    }
+  } catch (e) {}
+  try {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&timezone=Asia%2FShanghai`);
+    const cur = (await res.json()).current;
+    if (!cur) throw new Error('无数据');
+    state.config.weather = `${wmoToText(cur.weather_code)} ${Math.round(cur.temperature_2m)}°C ${windDirToText(cur.wind_direction_10m)}${windSpeedToLevel(cur.wind_speed_10m)} 体感${Math.round(cur.apparent_temperature)}°C`;
+    state.config.showWeather = true; persistConfig(); syncUI(); renderPreview(); showToast('🌤️ 已更新实时天气并开启显示');
+  } catch (e) { showToast('获取天气失败，可手动输入'); }
+  finally { btn.textContent = '🌤️ 获取天气'; btn.disabled = false; }
 }
 
 function applyRolePreset(role) {
   const p = ROLE_PRESETS[role]; if (!p) return;
   state.config.patrolPerson = p.person; state.config.patrolNote = p.note;
-  saveStateToStorage(); syncUI(); renderPreview(); showToast('已切换为：' + p.person, 1500);
-}
-
-function setPosition(pos) {
-  state.config.position = pos;
-  saveStateToStorage(); syncUI(); renderPreview();
-}
-
-function resetCustomLogo() {
-  state.customLogoImg = null;
-  try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
-  document.getElementById('btnResetLogo').classList.add('hidden');
-  renderPreview(); showToast('已恢复默认高清矢量官标', 1500);
-}
-
-function resetAllConfig() {
-  if (!confirm('确定恢复所有默认设置并清空本地记忆吗？')) return;
-  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(ADDR_STORAGE_KEY); localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
-  state.customLogoImg = null;
-  state.savedAddrs = [DEFAULT_ADDR];
-  state.config = getDefaultConfig();
-  document.getElementById('btnResetLogo').classList.add('hidden');
-  syncUI(); renderPreview(); showToast('已恢复全部默认设置', 1600);
+  persistConfig(); syncUI(); renderPreview(); showToast('已切换为：' + p.person);
 }
 
 function syncUI() {
@@ -759,12 +515,11 @@ function syncUI() {
   document.querySelectorAll('.pos-btn[data-pos]').forEach(b => b.classList.toggle('active', b.dataset.pos === c.position));
   document.getElementById('dateInput').value = c.date;
   document.getElementById('timeInput').value = c.time;
-  document.getElementById('weekdayLabel').textContent = getWeekday(c.date) || '日期';
+  document.getElementById('weekdayLabel').textContent = getWeekday(c.date);
   document.getElementById('addressInput').value = c.address;
   document.getElementById('weatherInput').value = c.weather;
   document.getElementById('patrolPersonInput').value = c.patrolPerson;
   document.getElementById('patrolNoteInput').value = c.patrolNote;
-
   const extraCard = document.getElementById('extraTplCard');
   if (c.template === 'patrol' || c.template === 'meeting') {
     extraCard.classList.remove('hidden');
@@ -772,22 +527,36 @@ function syncUI() {
     document.getElementById('patrolPersonGroup').classList.toggle('hidden', c.template !== 'patrol');
     document.getElementById('patrolNoteLabel').textContent = c.template === 'patrol' ? '巡检内容 / 备注' : '横幅主标题';
   } else extraCard.classList.add('hidden');
-
-  document.getElementById('scaleRange').value = c.scale;
+  document.getElementById('scaleInput').value = c.scale;
   document.getElementById('scaleVal').textContent = c.scale + '%';
   document.getElementById('verifyCodeInput').value = c.verifyCode;
-  document.getElementById('swWxFast').checked = !!c.wxFastMode;
-  document.getElementById('swShowLogo').checked = !!c.showLogo;
-  document.getElementById('swLogoOutline').checked = !!c.logoOutline;
-  document.getElementById('swShowWeather').checked = !!c.showWeather;
-  document.getElementById('swShowVerify').checked = !!c.showVerifyBar;
-  document.getElementById('swShowCorner').checked = !!c.showCorner;
-  document.getElementById('swAutoSync').checked = !!c.autoSyncOnOpen;
-  document.getElementById('swAutoIncNext').checked = !!c.autoIncNext;
-  document.getElementById('swCollageInc').checked = !!c.collageInc;
+  document.getElementById('swFastQuality').checked = c.fastQuality;
+  document.getElementById('swShowLogo').checked = c.showLogo;
+  document.getElementById('swLogoOutline').checked = c.logoOutline;
+  document.getElementById('swShowWeather').checked = c.showWeather;
+  document.getElementById('swShowVerifyBar').checked = c.showVerifyBar;
+  document.getElementById('swShowCorner').checked = c.showCorner;
+  document.getElementById('swAutoSyncTime').checked = c.autoSyncTime;
+  document.getElementById('swAutoIncrement').checked = c.autoIncrement;
+  const titleEl = document.getElementById('collageTitleInput');
+  if (!titleEl.value) titleEl.value = `碧桂园物业 · ${c.date.replace(/-/g, '.')} 巡检汇报`;
+  renderSavedAddresses(); updatePhotoUI();
+}
 
-  renderAddrLists();
-  updatePhotoUI();
+function renderSavedAddresses() {
+  const pills = document.getElementById('savedAddrsPills'), manage = document.getElementById('addrManageList');
+  pills.innerHTML = ''; manage.innerHTML = '';
+  if (!state.savedAddresses.length) { manage.innerHTML = '<p class="sub-tip">暂无收藏的常用地点，可在“加水印”页点击“+ 存为常用”。</p>'; return; }
+  state.savedAddresses.forEach((addr, idx) => {
+    const p = document.createElement('span'); p.className = 'addr-pill'; p.textContent = addr;
+    p.onclick = () => { state.config.address = addr; document.getElementById('addressInput').value = addr; persistConfig(); renderPreview(); };
+    pills.appendChild(p);
+    const row = document.createElement('div'); row.className = 'addr-manage-item';
+    row.innerHTML = `<span style="flex:1;padding-right:8px;">${addr}</span>`;
+    const del = document.createElement('button'); del.className = 'del-btn'; del.textContent = '删除';
+    del.onclick = () => { state.savedAddresses.splice(idx, 1); localStorage.setItem(ADDR_STORAGE_KEY, JSON.stringify(state.savedAddresses)); renderSavedAddresses(); };
+    row.appendChild(del); manage.appendChild(row);
+  });
 }
 
 function removePhoto(idx) {
@@ -829,13 +598,26 @@ function switchTab(idx) {
   document.querySelectorAll('.panel').forEach((el, i) => el.classList.toggle('active', i === idx));
   document.getElementById('bottomBar').classList.toggle('hidden', idx === 1);
 }
-function setTemplate(tpl) { state.config.template = tpl; saveStateToStorage(); syncUI(); renderPreview(); }
+function setTemplate(tpl) { state.config.template = tpl; persistConfig(); syncUI(); renderPreview(); }
+function setPosition(pos) { state.config.position = pos; persistConfig(); syncUI(); renderPreview(); }
 function setCollageLayout(layout) { state.collageLayout = layout; document.querySelectorAll('.pos-btn[data-layout]').forEach(b => b.classList.toggle('active', b.dataset.layout === layout)); }
-function randomizeCode() { state.config.verifyCode = genVerifyCode(); saveStateToStorage(); syncUI(); renderPreview(); }
+function syncNowTime() { const now = getNowDateTime(); state.config.date = now.date; state.config.time = now.time; persistConfig(); syncUI(); renderPreview(); showToast('已同步当前时间'); }
+function adjustMinute(delta) {
+  const [hh, mm] = (state.config.time || '08:15').split(':').map(Number);
+  let total = (hh * 60 + mm + delta) % 1440; if (total < 0) total += 1440;
+  state.config.time = `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`; persistConfig(); syncUI(); renderPreview();
+}
+function saveCurrentAddress() {
+  const addr = (state.config.address || '').trim(); if (!addr) return;
+  state.savedAddresses = [addr, ...state.savedAddresses.filter(a => a !== addr)].slice(0, 8);
+  localStorage.setItem(ADDR_STORAGE_KEY, JSON.stringify(state.savedAddresses)); renderSavedAddresses(); showToast('已存入常用地点');
+}
+function randomizeCode() { state.config.verifyCode = genVerifyCode(); persistConfig(); syncUI(); renderPreview(); }
 function clearPhotos() {
   state.photoList.forEach(p => URL.revokeObjectURL(p.url)); state.photoList = []; state.currentIndex = 0;
   document.getElementById('collageResultBox').classList.add('hidden'); updatePhotoUI(); renderPreview();
 }
+function resetLogo() { state.customLogoImg = null; localStorage.removeItem(LOGO_STORAGE_KEY); document.getElementById('btnResetLogo').classList.add('hidden'); renderPreview(); showToast('已恢复内置官标'); }
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
@@ -878,21 +660,23 @@ function drawIdCardTimeBox(ctx, x, y, u, timeStr) {
   ctx.fillStyle = '#111827'; ctx.font = `900 ${Math.round(35 * u)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('打卡', x + padIn + tagW / 2, y + cardH / 2 + 1 * u);
   ctx.fillStyle = '#0f3673'; ctx.font = `900 ${Math.round(44 * u)}px "DIN Alternate", "Helvetica Neue", Arial, sans-serif`;
-  ctx.fillText((timeStr || '').trim() || '08:00', x + padIn + tagW + (cardW - padIn - tagW - 4 * u) / 2, y + cardH / 2 + 2 * u);
+  ctx.fillText(timeStr || '08:15', x + padIn + tagW + (cardW - padIn - tagW - 4 * u) / 2, y + cardH / 2 + 2 * u);
   ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.restore(); return cardH;
+}
+
+function measureBgyLogoWidth(ctx, unit, cfg) {
+  if (!cfg.showLogo) return 0;
+  const logoH = 72 * unit;
+  return state.customLogoImg ? logoH * (state.customLogoImg.width / state.customLogoImg.height) : (logoH + 12 * unit + 235 * unit);
 }
 
 function drawBgyLogo(ctx, x, y, unit, cfg) {
   if (!cfg.showLogo) return 0;
   const logoH = 72 * unit;
   if (state.customLogoImg) {
-    const ratio = state.customLogoImg.width / state.customLogoImg.height;
-    const drawW = logoH * ratio;
-    ctx.save();
-    if (cfg.logoOutline) { ctx.shadowColor = 'rgba(255,255,255,0.85)'; ctx.shadowBlur = 6 * unit; }
-    ctx.drawImage(state.customLogoImg, x, y, drawW, logoH);
-    ctx.restore();
-    return logoH;
+    const logoW = logoH * (state.customLogoImg.width / state.customLogoImg.height);
+    ctx.save(); if (cfg.logoOutline) { ctx.shadowColor = 'rgba(255,255,255,0.95)'; ctx.shadowBlur = 10 * unit; }
+    ctx.drawImage(state.customLogoImg, x, y, logoW, logoH); ctx.restore(); return logoH;
   }
   ctx.save(); const sq = logoH, r = 12 * unit;
   if (cfg.logoOutline) {
@@ -918,37 +702,24 @@ function drawBgyLogo(ctx, x, y, unit, cfg) {
   ctx.restore(); return logoH;
 }
 
-function getBlockAnchor(W, H, padX, padY, blockW, blockH, pos) {
-  const isRight = pos === 'br' || pos === 'tr';
-  const isTop = pos === 'tl' || pos === 'tr';
-  const x = isRight ? Math.max(padX, W - padX - blockW) : padX;
-  const y = isTop ? padY : Math.max(padY, H - padY - blockH);
-  return { x, y };
-}
-
 function drawClassicTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
   ctx.save(); ctx.textBaseline = 'top';
+  const isRight = cfg.position === 'br' || cfg.position === 'tr', isTop = cfg.position === 'tl' || cfg.position === 'tr';
   const maxTextW = W * 0.64, fontSize = Math.round(31 * u), lineH = 46 * u;
   ctx.font = `500 ${fontSize}px sans-serif`;
-  const displayAddr = (cfg.address || '').trim() || DEFAULT_ADDR;
-  const addrLines = wrapText(ctx, displayAddr, maxTextW);
-  const dateLine = week ? `${dateDot}  ${week}` : dateDot;
-  const infoLines = [...addrLines, dateLine];
-  if (cfg.showWeather && (cfg.weather || '').trim()) infoLines.push(cfg.weather.trim());
-
-  let maxLineW = 280 * u;
-  infoLines.forEach(l => { maxLineW = Math.max(maxLineW, ctx.measureText(l).width + 26 * u); });
-  if (cfg.showVerifyBar) maxLineW = Math.max(maxLineW, 380 * u);
-  const blockW = Math.min(W - padX * 2, maxLineW);
-
+  const addrLines = wrapText(ctx, cfg.address, maxTextW);
+  const infoLines = [...addrLines, `${dateDot}  ${week}`];
+  if (cfg.showWeather && cfg.weather) infoLines.push(cfg.weather);
   const verifyH = cfg.showVerifyBar ? 34 * u : 0, infoBlockH = infoLines.length * lineH, timeBoxH = 66 * u, logoH = cfg.showLogo ? 72 * u : 0;
   const totalH = (cfg.showLogo ? logoH + 20 * u : 0) + timeBoxH + 18 * u + infoBlockH + (cfg.showVerifyBar ? 16 * u + verifyH : 0);
-  const anchor = getBlockAnchor(W, H, padX, padY, blockW, totalH, cfg.position);
-  const baseX = anchor.x;
-  let curY = anchor.y;
-
+  let maxLineW = 248 * u;
+  infoLines.forEach(l => { maxLineW = Math.max(maxLineW, ctx.measureText(l).width + 22 * u); });
+  if (cfg.showLogo) maxLineW = Math.max(maxLineW, measureBgyLogoWidth(ctx, u, cfg));
+  if (cfg.showVerifyBar) maxLineW = Math.max(maxLineW, 380 * u);
+  const baseX = isRight ? Math.max(padX, W - padX - maxLineW) : padX;
+  let curY = isTop ? padY : (H - padY - totalH);
   if (cfg.showLogo) { drawBgyLogo(ctx, baseX, curY, u, cfg); curY += logoH + 20 * u; }
-  drawIdCardTimeBox(ctx, baseX, curY, u, cfg.time); curY += timeBoxH + 18 * u;
+  drawIdCardTimeBox(ctx, baseX, curY, u, cfg.time || '08:15'); curY += timeBoxH + 18 * u;
   ctx.save(); ctx.fillStyle = '#facc15'; roundRect(ctx, baseX, curY + 4 * u, 6.5 * u, infoBlockH - 12 * u, 3 * u); ctx.fill();
   ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 5 * u; ctx.fillStyle = '#ffffff'; ctx.font = `500 ${fontSize}px sans-serif`;
   infoLines.forEach((line, i) => ctx.fillText(line, baseX + 20 * u, curY + i * lineH)); ctx.restore();
@@ -968,17 +739,15 @@ function drawClassicTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
 
 function drawPatrolTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
   ctx.save(); ctx.textBaseline = 'top';
+  const isRight = cfg.position === 'br' || cfg.position === 'tr', isTop = cfg.position === 'tl' || cfg.position === 'tr';
   const cardW = Math.min(W * 0.64, 520 * u), fontSize = Math.round(26 * u); ctx.font = `500 ${fontSize}px sans-serif`;
-  const displayAddr = (cfg.address || '').trim() || DEFAULT_ADDR;
-  const addrLines = wrapText(ctx, '地点：' + displayAddr, cardW - 36 * u);
-  const rows = [`时间：${dateDot} ${(cfg.time || '08:00').trim()} ${week}`.trim(), `人员：${cfg.patrolPerson || '物业巡检'}`, `事项：${cfg.patrolNote || '日常巡检'}`, ...addrLines];
-  if (cfg.showWeather && (cfg.weather || '').trim()) rows.push('天气：' + cfg.weather.trim());
-  const headerH = 54 * u, bodyH = rows.length * 36 * u + 20 * u, cardH = headerH + bodyH;
-  const logoOffset = cfg.showLogo ? 82 * u : 0;
-  const anchor = getBlockAnchor(W, H, padX, padY, cardW, cardH + logoOffset, cfg.position);
-  const baseX = anchor.x, startY = anchor.y + logoOffset;
-  if (cfg.showLogo) drawBgyLogo(ctx, baseX, anchor.y, u * 0.9, cfg);
-  roundRect(ctx, baseX, startY, cardW, cardH, 14 * u); ctx.fillStyle = 'rgba(15,23,42,0.78)'; ctx.fill();
+  const addrLines = wrapText(ctx, '地点：' + cfg.address, cardW - 36 * u);
+  const rows = [`时间：${dateDot} ${cfg.time} ${week}`, `人员：${cfg.patrolPerson || '物业巡检'}`, `事项：${cfg.patrolNote || '日常巡检'}`, ...addrLines];
+  if (cfg.showWeather && cfg.weather) rows.push('天气：' + cfg.weather);
+  const headerH = 54 * u, bodyH = rows.length * 36 * u + 20 * u, totalH = headerH + bodyH;
+  const baseX = isRight ? W - padX - cardW : padX, startY = isTop ? (padY + (cfg.showLogo ? 84 * u : 0)) : (H - padY - totalH);
+  if (cfg.showLogo) drawBgyLogo(ctx, baseX, startY - 82 * u, u * 0.9, cfg);
+  roundRect(ctx, baseX, startY, cardW, totalH, 14 * u); ctx.fillStyle = 'rgba(15,23,42,0.78)'; ctx.fill();
   ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.lineWidth = 2 * u; ctx.stroke();
   roundRect(ctx, baseX, startY, cardW, headerH, 14 * u); ctx.fillStyle = '#007299'; ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.font = `bold ${Math.round(28 * u)}px sans-serif`; ctx.fillText('物业巡检打卡记录', baseX + 18 * u, startY + 12 * u);
@@ -988,45 +757,30 @@ function drawPatrolTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
 
 function drawMinimalTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
   ctx.save(); ctx.textBaseline = 'top';
-  const blockW = Math.min(W * 0.62, 460 * u);
-  const displayAddr = (cfg.address || '').trim() || DEFAULT_ADDR;
-  ctx.font = `500 ${Math.round(27 * u)}px sans-serif`;
-  const addrLines = wrapText(ctx, displayAddr, blockW);
-  if (cfg.showWeather && (cfg.weather || '').trim()) addrLines.push(cfg.weather.trim());
-  const logoOffset = cfg.showLogo ? 82 * u : 0;
-  const totalH = logoOffset + 92 * u + addrLines.length * 36 * u;
-  const anchor = getBlockAnchor(W, H, padX, padY, blockW, totalH, cfg.position);
-  const baseX = anchor.x, startY = anchor.y + logoOffset;
-
-  if (cfg.showLogo) drawBgyLogo(ctx, baseX, anchor.y, u * 0.88, cfg);
+  const isRight = cfg.position === 'br' || cfg.position === 'tr', isTop = cfg.position === 'tl' || cfg.position === 'tr';
+  const blockW = Math.min(W * 0.62, 460 * u), baseX = isRight ? W - padX - blockW : padX, startY = isTop ? (padY + (cfg.showLogo ? 84 * u : 0)) : (H - padY - 160 * u);
+  if (cfg.showLogo) drawBgyLogo(ctx, baseX, startY - 82 * u, u * 0.88, cfg);
   ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 7 * u; ctx.fillStyle = '#ffffff'; ctx.font = `bold ${Math.round(76 * u)}px sans-serif`;
-  const tStr = (cfg.time || '').trim() || '08:00';
-  ctx.fillText(tStr, baseX, startY);
-  const timeW = ctx.measureText(tStr).width;
+  ctx.fillText(cfg.time || '08:15', baseX, startY);
+  const timeW = ctx.measureText(cfg.time || '08:15').width;
   ctx.fillStyle = '#facc15'; ctx.fillRect(baseX + timeW + 16 * u, startY + 10 * u, 5 * u, 58 * u);
   ctx.fillStyle = '#ffffff'; ctx.font = `500 ${Math.round(26 * u)}px sans-serif`;
   ctx.fillText(dateDot, baseX + timeW + 32 * u, startY + 10 * u); ctx.fillText(week, baseX + timeW + 32 * u, startY + 44 * u);
   ctx.font = `500 ${Math.round(27 * u)}px sans-serif`;
-  addrLines.forEach((l, i) => ctx.fillText(l, baseX, startY + 92 * u + i * 36 * u)); ctx.restore();
+  wrapText(ctx, cfg.address, blockW).forEach((l, i) => ctx.fillText(l, baseX, startY + 92 * u + i * 36 * u)); ctx.restore();
 }
 
 function drawMeetingTemplate(ctx, W, H, u, padX, padY, dateDot, week, cfg) {
-  ctx.save(); ctx.textBaseline = 'top'; const barH = 124 * u;
-  const isTop = cfg.position === 'tl' || cfg.position === 'tr';
-  const y = isTop ? 0 : H - barH;
-  ctx.fillStyle = 'rgba(0,78,108,0.88)'; ctx.fillRect(0, y, W, barH);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(0, isTop ? y + barH - 5 * u : y, W, 5 * u);
+  ctx.save(); ctx.textBaseline = 'top'; const barH = 124 * u, y = H - barH;
+  ctx.fillStyle = 'rgba(0,78,108,0.88)'; ctx.fillRect(0, y, W, barH); ctx.fillStyle = '#facc15'; ctx.fillRect(0, y, W, 5 * u);
   if (cfg.showLogo) drawBgyLogo(ctx, padX, y + 25 * u, u * 0.88, cfg);
   ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = `bold ${Math.round(32 * u)}px sans-serif`;
   ctx.fillText(cfg.patrolNote || '日常晨会与班前安全检查', W - padX, y + 18 * u);
-  ctx.fillStyle = '#facc15'; ctx.font = `600 ${Math.round(24 * u)}px sans-serif`; ctx.fillText(`${dateDot} ${(cfg.time || '08:00').trim()} ${week}`.trim(), W - padX, y + 58 * u);
-  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = `500 ${Math.round(22 * u)}px sans-serif`;
-  const addrAndW = ((cfg.address || '').trim() || DEFAULT_ADDR) + (cfg.showWeather && cfg.weather.trim() ? ' · ' + cfg.weather.trim() : '');
-  ctx.fillText(addrAndW, W - padX, y + 90 * u);
+  ctx.fillStyle = '#facc15'; ctx.font = `600 ${Math.round(24 * u)}px sans-serif`; ctx.fillText(`${dateDot} ${cfg.time} ${week}`, W - padX, y + 58 * u);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = `500 ${Math.round(22 * u)}px sans-serif`; ctx.fillText(cfg.address || '', W - padX, y + 90 * u);
   ctx.textAlign = 'left'; ctx.restore();
 }
 
-// 定制“今”字：保留黄色斜点设计
 function drawCustomJinChar(ctx, cx, topY, size) {
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.strokeStyle = 'rgba(255,255,255,0.98)'; ctx.lineWidth = size * 0.165;
@@ -1037,14 +791,9 @@ function drawCustomJinChar(ctx, cx, topY, size) {
   ctx.restore();
 }
 
-function drawCornerBadge(ctx, W, H, u, padX, padY, code, wmPos) {
+function drawCornerBadge(ctx, W, H, u, padX, padY, code, onLeft) {
   ctx.save(); ctx.textBaseline = 'top'; ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 4 * u;
-  // 水印在右下时，防伪角标自动避让到左下角
-  const onLeft = (wmPos === 'br');
-  const totalLogoW = 152 * u;
-  const rx = onLeft ? (padX + totalLogoW) : (W - padX);
-  const by = H - padY;
-
+  const rx = onLeft ? (padX + 158 * u) : (W - padX), by = H - padY;
   ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = `700 ${Math.round(14.8 * u)}px "Helvetica Neue", Arial, sans-serif`;
   ctx.fillText(`防伪 ${code || 'Y2HDBXDTTPKUCW'}`, rx, by - 18 * u);
   const badgeW = 96 * u, badgeH = 27 * u, midY = by - 50 * u, bx = rx - badgeW;
@@ -1060,7 +809,7 @@ function drawCornerBadge(ctx, W, H, u, padX, padY, code, wmPos) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('真实可验', bx + badgeW / 2, midY + badgeH / 2 + 0.5 * u); ctx.restore();
   ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.font = `900 ${Math.round(24 * u)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
   ctx.fillText('相机', bx - 7 * u, midY + 1 * u);
-  const topY = by - 88 * u, startX = rx - totalLogoW, stepX = totalLogoW / 4;
+  const topY = by - 88 * u, totalLogoW = 152 * u, startX = rx - totalLogoW, stepX = totalLogoW / 4;
   drawCustomJinChar(ctx, startX + stepX * 0.5, topY + 1 * u, 33 * u);
   ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.97)'; ctx.strokeStyle = 'rgba(255,255,255,0.97)'; ctx.lineJoin = 'round'; ctx.lineWidth = 1.4 * u;
   ctx.font = `900 ${Math.round(31 * u)}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`; ctx.textAlign = 'center';
@@ -1080,12 +829,12 @@ function drawWatermarkScene(ctx, W, H, photoImg, customCfg) {
     ctx.fillText('请点击下方“选照片 / 多选拍照”加载原图', W / 2, H * 0.42); ctx.textAlign = 'left';
   }
   const baseUnit = Math.min(W, H) * 0.00112 * (cfg.scale / 100), padX = 20 * baseUnit, padY = 16 * baseUnit;
-  const dateDot = formatDateDot(cfg.date), week = getWeekday(cfg.date);
+  const dateDot = (cfg.date || '2026-11-30').replace(/-/g, '.'), week = getWeekday(cfg.date);
   if (cfg.template === 'classic') drawClassicTemplate(ctx, W, H, baseUnit, padX, padY, dateDot, week, cfg);
   else if (cfg.template === 'patrol') drawPatrolTemplate(ctx, W, H, baseUnit, padX, padY, dateDot, week, cfg);
   else if (cfg.template === 'minimal') drawMinimalTemplate(ctx, W, H, baseUnit, padX, padY, dateDot, week, cfg);
   else if (cfg.template === 'meeting') drawMeetingTemplate(ctx, W, H, baseUnit, padX, padY, dateDot, week, cfg);
-  if (cfg.showCorner && cfg.template !== 'meeting') drawCornerBadge(ctx, W, H, baseUnit, padX, padY, cfg.verifyCode, cfg.position);
+  if (cfg.showCorner && cfg.template !== 'meeting') drawCornerBadge(ctx, W, H, baseUnit, padX, padY, cfg.verifyCode, cfg.position === 'br');
 }
 
 function renderPreview() {
@@ -1098,21 +847,39 @@ function renderPreview() {
 function generateHighResDataUrl() {
   const cur = state.photoList[state.currentIndex];
   let W = cur ? cur.width : 1200, H = cur ? cur.height : 900;
-  let quality = 0.95;
-  if (state.config.wxFastMode) {
-    const maxEdge = 1600;
-    const ratio = Math.min(1, maxEdge / Math.max(W, H));
-    W = Math.round(W * ratio); H = Math.round(H * ratio);
-    quality = 0.85;
-  }
+  if (state.config.fastQuality && Math.max(W, H) > 1280) { const r = 1280 / Math.max(W, H); W = Math.round(W * r); H = Math.round(H * r); }
   const off = document.createElement('canvas'); off.width = W; off.height = H;
   drawWatermarkScene(off.getContext('2d'), W, H, cur ? cur.img : null);
-  return off.toDataURL('image/jpeg', quality);
+  return off.toDataURL('image/jpeg', state.config.fastQuality ? 0.88 : 0.95);
 }
+
+function dataUrlToFile(dataUrl, filename) {
+  const arr = dataUrl.split(','), mime = arr[0].match(/:(.*?);/)[1], bstr = atob(arr[1]);
+  let n = bstr.length; const u8arr = new Uint8Array(n);
+  while (n--) u8arr[n] = bstr.charCodeAt(n);
+  return new File([u8arr], filename, { type: mime });
+}
+
+async function shareImageDataUrl(dataUrl, filename) {
+  state.lastExportDataUrl = dataUrl;
+  if (isWeChatBrowser()) {
+    document.getElementById('modalTip').textContent = '📱 微信内请【长按下方图片】-> 点击【发送给朋友】直接发群';
+    document.getElementById('modalImg').src = dataUrl; document.getElementById('previewModal').classList.add('show'); return;
+  }
+  try {
+    const file = dataUrlToFile(dataUrl, filename);
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: '碧桂园水印照片' }); return; }
+  } catch (err) { if (err && err.name === 'AbortError') return; }
+  document.getElementById('modalTip').textContent = '当前浏览器不支持直接唤起微信，请保存图片或用手机自带浏览器打开';
+  document.getElementById('modalImg').src = dataUrl; document.getElementById('previewModal').classList.add('show');
+}
+function shareCurrentPhoto() { shareImageDataUrl(generateHighResDataUrl(), `bgy_${state.config.date}_${state.config.time.replace(':', '')}.jpg`); }
+function shareCollageImage() { if (state.collageDataUrl) shareImageDataUrl(state.collageDataUrl, `bgy_collage_${state.config.date}.jpg`); }
+function triggerModalShare() { if (state.lastExportDataUrl) shareImageDataUrl(state.lastExportDataUrl, `bgy_${state.config.date}.jpg`); }
 
 function generateCollage() {
   if (state.photoList.length < 2) { showToast('请先在顶部一次多选至少 2 张照片'); return; }
-  const photos = state.photoList, layout = state.collageLayout, title = document.getElementById('collageTitleInput').value.trim();
+  const photos = state.photoList, layout = state.collageLayout, title = document.getElementById('collageTitleInput').value.trim(), autoInc = document.getElementById('swCollageInc').checked;
   const cols = layout === 'vertical' ? 1 : (layout === 'grid3' ? 3 : 2), rows = Math.ceil(photos.length / cols), gap = 14, headerH = title ? 92 : 0;
   const cellW = cols === 1 ? 1080 : (cols === 2 ? 720 : 540), cellH = cols === 1 ? 810 : Math.round(cellW * 0.78);
   const totalW = cols * cellW + (cols + 1) * gap, totalH = headerH + rows * cellH + (rows + 1) * gap;
@@ -1124,8 +891,7 @@ function generateCollage() {
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(title, totalW / 2, headerH / 2); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   }
-
-  let accMin = 0;
+  const [baseH, baseM] = (state.config.time || '08:15').split(':').map(Number);
   photos.forEach((item, idx) => {
     const r = Math.floor(idx / cols), c = idx % cols, x = gap + c * (cellW + gap), y = headerH + gap + r * (cellH + gap);
     const cellCanvas = document.createElement('canvas'); cellCanvas.width = cellW; cellCanvas.height = cellH;
@@ -1133,79 +899,21 @@ function generateCollage() {
     let sx = 0, sy = 0, sw = item.width, sh = item.height;
     if (imgRatio > cellRatio) { sw = item.height * cellRatio; sx = (item.width - sw) / 2; } else { sh = item.width / cellRatio; sy = (item.height - sh) / 2; }
     cctx.drawImage(item.img, sx, sy, sw, sh, 0, 0, cellW, cellH);
-
-    const cellCfg = { ...state.config };
-    if (idx > 0 && state.config.collageInc) {
-      accMin += Math.random() < 0.5 ? 1 : 2;
-      const nextDT = addMinutesToDateTime(state.config.date, state.config.time, accMin);
-      cellCfg.date = nextDT.date;
-      cellCfg.time = nextDT.time;
-      cellCfg.verifyCode = genVerifyCode();
-    }
-
-    const baseUnit = Math.min(cellW, cellH) * 0.00112 * (cellCfg.scale / 100), padX = 20 * baseUnit, padY = 16 * baseUnit;
-    const dateDot = formatDateDot(cellCfg.date), week = getWeekday(cellCfg.date);
-    if (cellCfg.template === 'classic') drawClassicTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, cellCfg);
-    else if (cellCfg.template === 'patrol') drawPatrolTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, cellCfg);
-    else if (cellCfg.template === 'minimal') drawMinimalTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, cellCfg);
-    else if (cellCfg.template === 'meeting') drawMeetingTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, cellCfg);
-    if (cellCfg.showCorner && cellCfg.template !== 'meeting') drawCornerBadge(cctx, cellW, cellH, baseUnit, padX, padY, cellCfg.verifyCode, cellCfg.position);
+    const totalM = (baseH * 60 + baseM + ((autoInc && idx > 0) ? idx * 2 : 0)) % 1440;
+    const subCfg = Object.assign({}, state.config, { time: `${pad2(Math.floor(totalM / 60))}:${pad2(totalM % 60)}`, verifyCode: idx === 0 ? state.config.verifyCode : genVerifyCode() });
+    const baseUnit = Math.min(cellW, cellH) * 0.00112 * (subCfg.scale / 100), padX = 20 * baseUnit, padY = 16 * baseUnit;
+    const dateDot = (subCfg.date || '2026-11-30').replace(/-/g, '.'), week = getWeekday(subCfg.date);
+    if (subCfg.template === 'classic') drawClassicTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, subCfg);
+    else if (subCfg.template === 'patrol') drawPatrolTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, subCfg);
+    else if (subCfg.template === 'minimal') drawMinimalTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, subCfg);
+    else if (subCfg.template === 'meeting') drawMeetingTemplate(cctx, cellW, cellH, baseUnit, padX, padY, dateDot, week, subCfg);
+    if (subCfg.showCorner && subCfg.template !== 'meeting') drawCornerBadge(cctx, cellW, cellH, baseUnit, padX, padY, subCfg.verifyCode, subCfg.position === 'br');
     ctx.drawImage(cellCanvas, x, y);
   });
-  state.collageDataUrl = canvas.toDataURL('image/jpeg', state.config.wxFastMode ? 0.85 : 0.92);
+  state.collageDataUrl = canvas.toDataURL('image/jpeg', 0.92);
   document.getElementById('collageResultImg').src = state.collageDataUrl;
   document.getElementById('collageResultBox').classList.remove('hidden');
-  showToast(`✅ ${photos.length} 张照片拼图汇报已生成！`, 1800);
-}
-
-function isWeChatBrowser() { return /MicroMessenger/i.test(navigator.userAgent); }
-function downloadDataUrl(dataUrl, filename) { const a = document.createElement('a'); a.href = dataUrl; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
-
-function dataUrlToFile(dataUrl, filename) {
-  const arr = dataUrl.split(','), mime = arr[0].match(/:(.*?);/)[1], bstr = atob(arr[1]);
-  let n = bstr.length; const u8arr = new Uint8Array(n);
-  while (n--) u8arr[n] = bstr.charCodeAt(n);
-  return new File([u8arr], filename, { type: mime });
-}
-
-async function shareImageDataUrl(dataUrl, filename) {
-  if (!dataUrl) return;
-  // 1. 微信内置浏览器：直接弹高清预览，方便长按转发给好友/群
-  if (isWeChatBrowser()) {
-    state.lastExportDataUrl = dataUrl;
-    document.getElementById('modalTip').textContent = '📱 微信内请【长按下方图片】-> 点击【发送给朋友】或【保存图片】';
-    document.getElementById('modalImg').src = dataUrl;
-    document.getElementById('previewModal').classList.add('show');
-    return;
-  }
-  // 2. 支持系统原生文件分享（手机浏览器/WebView）
-  try {
-    const file = dataUrlToFile(dataUrl, filename);
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: '碧桂园水印打卡' });
-      return;
-    }
-  } catch (e) {
-    if (e && e.name === 'AbortError') return;
-  }
-  // 3. 兜底方案：先保存原图到相册/下载目录，再尝试拉起微信
-  downloadDataUrl(dataUrl, filename);
-  showToast('✅ 图片已保存，正在尝试打开微信...', 2200);
-  setTimeout(() => { try { location.href = 'weixin://'; } catch (e) {} }, 600);
-}
-
-function shareCurrentPhoto() {
-  const url = generateHighResDataUrl();
-  state.lastExportDataUrl = url;
-  const fname = `bgy_${(state.config.date || 'photo').replace(/[^\d]/g, '')}_${(state.config.time || '').replace(/[^\d]/g, '') || Date.now()}.jpg`;
-  shareImageDataUrl(url, fname);
-}
-function shareCollageImage() {
-  if (!state.collageDataUrl) return;
-  shareImageDataUrl(state.collageDataUrl, `bgy_collage_${Date.now()}.jpg`);
-}
-function triggerModalShare() {
-  if (state.lastExportDataUrl) shareImageDataUrl(state.lastExportDataUrl, `bgy_${Date.now()}.jpg`);
+  showToast(`✅ ${photos.length} 张照片拼图汇报已生成！`);
 }
 
 function saveCollageImage() {
@@ -1213,33 +921,30 @@ function saveCollageImage() {
   if (isWeChatBrowser()) {
     state.lastExportDataUrl = state.collageDataUrl; document.getElementById('modalTip').textContent = '📱 手机微信内请【长按下方图片】保存到相册';
     document.getElementById('modalImg').src = state.collageDataUrl; document.getElementById('previewModal').classList.add('show');
-  } else { downloadDataUrl(state.collageDataUrl, `bgy_collage_${Date.now()}.jpg`); showToast('已保存拼图汇报', 1800); }
+  } else { downloadDataUrl(state.collageDataUrl, `bgy_collage_${state.config.date}.jpg`); showToast('已保存拼图汇报'); }
 }
-
+function isWeChatBrowser() { return /MicroMessenger/i.test(navigator.userAgent); }
+function downloadDataUrl(dataUrl, filename) { const a = document.createElement('a'); a.href = dataUrl; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
 function openPreviewModal() {
   const url = generateHighResDataUrl(); state.lastExportDataUrl = url;
-  document.getElementById('modalTip').textContent = '📱 微信内请【长按下方图片】-> 点击【保存图片】或【发送给朋友】';
+  document.getElementById('modalTip').textContent = '📱 微信内请【长按下方图片】-> 点击【发送给朋友】或【保存图片】';
   document.getElementById('modalImg').src = url; document.getElementById('previewModal').classList.add('show');
 }
 function closePreviewModal() { document.getElementById('previewModal').classList.remove('show'); }
-function triggerModalDownload() { if (state.lastExportDataUrl) { downloadDataUrl(state.lastExportDataUrl, `bgy_${Date.now()}.jpg`); showToast('已触发下载', 1800); } }
+function triggerModalDownload() { if (state.lastExportDataUrl) { downloadDataUrl(state.lastExportDataUrl, `bgy_${state.config.date}_${state.config.time.replace(':', '')}.jpg`); showToast('已触发下载'); } }
 
 function saveCurrentPhoto(goNext) {
   const url = generateHighResDataUrl(); state.lastExportDataUrl = url;
-  const fname = `bgy_${(state.config.date || 'photo').replace(/[^\d]/g, '')}_${(state.config.time || '').replace(/[^\d]/g, '') || Date.now()}.jpg`;
   if (isWeChatBrowser()) {
     document.getElementById('modalTip').textContent = '📱 手机微信内请【长按下方图片】保存到相册';
     document.getElementById('modalImg').src = url; document.getElementById('previewModal').classList.add('show');
-  } else { downloadDataUrl(url, fname); showToast(goNext ? '已保存，正在切换下一张' : '已保存高清原图', 1800); }
+  } else { downloadDataUrl(url, `bgy_${state.config.date}_${state.config.time.replace(':', '')}.jpg`); showToast(goNext ? '已保存，正在切换下一张' : '已保存高清原图'); }
   if (goNext && state.currentIndex < state.photoList.length - 1) {
     state.currentIndex += 1;
-    if (state.config.autoIncNext) {
-      const inc = 1 + Math.floor(Math.random() * 3);
-      const nextDT = addMinutesToDateTime(state.config.date, state.config.time, inc);
-      state.config.date = nextDT.date;
-      state.config.time = nextDT.time;
-      state.config.verifyCode = genVerifyCode();
-      saveStateToStorage();
+    if (state.config.autoIncrement) {
+      const [hh, mm] = (state.config.time || '08:15').split(':').map(Number);
+      const total = (hh * 60 + mm + Math.floor(Math.random() * 3) + 1) % 1440;
+      state.config.time = `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`; state.config.verifyCode = genVerifyCode(); persistConfig();
     }
     syncUI(); renderPreview();
   }
@@ -1259,61 +964,33 @@ function bindEvents() {
     });
     e.target.value = '';
   });
-
   document.getElementById('logoInput').addEventListener('change', (e) => {
-    const file = (e.target.files || [])[0]; if (!file) return;
+    const file = e.target.files && e.target.files[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const dataUrl = ev.target.result;
-      const img = new Image();
+      const dataUrl = ev.target.result, img = new Image();
       img.onload = () => {
-        state.customLogoImg = img;
-        try { localStorage.setItem(LOGO_STORAGE_KEY, dataUrl); } catch (err) {}
-        document.getElementById('btnResetLogo').classList.remove('hidden');
-        renderPreview(); showToast('✅ 自定义 Logo 已替换并保存', 1600);
+        state.customLogoImg = img; try { localStorage.setItem(LOGO_STORAGE_KEY, dataUrl); } catch (err) {}
+        document.getElementById('btnResetLogo').classList.remove('hidden'); renderPreview(); showToast('已永久保存官标');
       };
       img.src = dataUrl;
     };
-    reader.readAsDataURL(file);
-    e.target.value = '';
+    reader.readAsDataURL(file); e.target.value = '';
   });
-
-  document.getElementById('dateInput').addEventListener('change', (e) => {
-    state.config.date = e.target.value;
-    document.getElementById('weekdayLabel').textContent = getWeekday(e.target.value) || '日期';
-    saveStateToStorage(); renderPreview();
+  document.getElementById('dateInput').addEventListener('change', (e) => { state.config.date = e.target.value; document.getElementById('weekdayLabel').textContent = getWeekday(e.target.value); persistConfig(); renderPreview(); });
+  document.getElementById('timeInput').addEventListener('change', (e) => { state.config.time = e.target.value; persistConfig(); renderPreview(); });
+  document.getElementById('addressInput').addEventListener('input', (e) => { state.config.address = e.target.value; persistConfig(); renderPreview(); });
+  document.getElementById('weatherInput').addEventListener('input', (e) => { state.config.weather = e.target.value; persistConfig(); renderPreview(); });
+  document.getElementById('patrolPersonInput').addEventListener('input', (e) => { state.config.patrolPerson = e.target.value; persistConfig(); renderPreview(); });
+  document.getElementById('patrolNoteInput').addEventListener('input', (e) => { state.config.patrolNote = e.target.value; persistConfig(); renderPreview(); });
+  document.getElementById('scaleInput').addEventListener('input', (e) => { state.config.scale = Number(e.target.value); document.getElementById('scaleVal').textContent = state.config.scale + '%'; persistConfig(); renderPreview(); });
+  document.getElementById('verifyCodeInput').addEventListener('input', (e) => { state.config.verifyCode = e.target.value; persistConfig(); renderPreview(); });
+  [['swFastQuality','fastQuality'],['swShowLogo','showLogo'],['swLogoOutline','logoOutline'],['swShowWeather','showWeather'],['swShowVerifyBar','showVerifyBar'],['swShowCorner','showCorner'],['swAutoSyncTime','autoSyncTime'],['swAutoIncrement','autoIncrement']].forEach(([id, field]) => {
+    document.getElementById(id).addEventListener('change', (e) => { state.config[field] = e.target.checked; persistConfig(); renderPreview(); });
   });
-  document.getElementById('timeInput').addEventListener('change', (e) => { state.config.time = e.target.value; saveStateToStorage(); renderPreview(); });
-  document.getElementById('addressInput').addEventListener('input', (e) => { state.config.address = e.target.value; saveStateToStorage(); renderPreview(); });
-  document.getElementById('weatherInput').addEventListener('input', (e) => { state.config.weather = e.target.value; saveStateToStorage(); renderPreview(); });
-  document.getElementById('patrolPersonInput').addEventListener('input', (e) => { state.config.patrolPerson = e.target.value; saveStateToStorage(); renderPreview(); });
-  document.getElementById('patrolNoteInput').addEventListener('input', (e) => { state.config.patrolNote = e.target.value; saveStateToStorage(); renderPreview(); });
-  document.getElementById('verifyCodeInput').addEventListener('input', (e) => { state.config.verifyCode = e.target.value.toUpperCase(); saveStateToStorage(); renderPreview(); });
-  document.getElementById('scaleRange').addEventListener('input', (e) => {
-    state.config.scale = Number(e.target.value);
-    document.getElementById('scaleVal').textContent = state.config.scale + '%';
-    saveStateToStorage(); renderPreview();
-  });
-
-  const bindSwitch = (id, key, rerender = true) => {
-    document.getElementById(id).addEventListener('change', (e) => {
-      state.config[key] = e.target.checked;
-      saveStateToStorage();
-      if (rerender) renderPreview();
-    });
-  };
-  bindSwitch('swWxFast', 'wxFastMode', false);
-  bindSwitch('swShowLogo', 'showLogo', true);
-  bindSwitch('swLogoOutline', 'logoOutline', true);
-  bindSwitch('swShowWeather', 'showWeather', true);
-  bindSwitch('swShowVerify', 'showVerifyBar', true);
-  bindSwitch('swShowCorner', 'showCorner', true);
-  bindSwitch('swAutoSync', 'autoSyncOnOpen', false);
-  bindSwitch('swAutoIncNext', 'autoIncNext', false);
-  bindSwitch('swCollageInc', 'collageInc', false);
 }
 
-initPwaIcons(); loadStateFromStorage(); bindEvents(); syncUI(); renderPreview();
+initPwaIcons(); loadSavedState(); bindEvents(); syncUI(); renderPreview();
 </script>
 </body>
 </html>
