@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>设备管控台</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #0f172a; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; padding: 14px 14px 36px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
+  h2 { margin: 0; font-size: 18px; }
+  .btn { background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn.sub { background: #334155; color: #e2e8f0; }
+  .btn.warn { background: #b45309; color: #fff; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 13px; margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+  input[type="text"], input[type="password"], input[type="number"] { width: 100%; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 9px 10px; font-size: 13px; outline: none; }
+  .chk-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; margin: 10px 0 14px; cursor: pointer; }
+  .chk-row input { width: 16px; height: 16px; accent-color: #0284c7; }
+  .meta { font-size: 12px; color: #94a3b8; line-height: 1.7; word-break: break-all; }
+  .meta b { color: #cbd5e1; }
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+  .mbtn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; border-radius: 8px; padding: 8px 2px; font-size: 12px; cursor: pointer; font-weight: 500; }
+  .mbtn.on-normal { background: #059669; color: #fff; border-color: #10b981; }
+  .mbtn.on-hang { background: #475569; color: #fff; border-color: #94a3b8; }
+  .mbtn.on-error { background: #dc2626; color: #fff; border-color: #ef4444; }
+  .mbtn.on-fail_pick { background: #be185d; color: #fff; border-color: #ec4899; }
+  .mbtn.on-block_save { background: #7c3aed; color: #fff; border-color: #8b5cf6; }
+  .mbtn.on-flaky { background: #ea580c; color: #fff; border-color: #f97316; }
+  .mbtn.on-blur_export { background: #0d9488; color: #fff; border-color: #2dd4bf; }
+  .mbtn.on-slow { background: #d97706; color: #fff; border-color: #f59e0b; }
+  .del { background: #7f1d1d; color: #fecaca; border: none; border-radius: 7px; padding: 7px 10px; font-size: 12px; cursor: pointer; }
+  .delay-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: #94a3b8; }
+  .delay-row input { width: 70px; padding: 5px 8px; text-align: center; }
+  .err { color: #f87171; font-size: 13px; margin: 8px 0; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .b-normal { background: rgba(16,185,129,0.2); color: #34d399; }
+  .b-hang { background: rgba(148,163,184,0.22); color: #e2e8f0; }
+  .b-error { background: rgba(239,68,68,0.2); color: #f87171; }
+  .b-fail_pick { background: rgba(236,72,153,0.2); color: #f472b6; }
+  .b-block_save { background: rgba(139,92,246,0.2); color: #c4b5fd; }
+  .b-flaky { background: rgba(249,115,22,0.2); color: #fb923c; }
+  .b-blur_export { background: rgba(45,212,191,0.2); color: #5eead4; }
+  .b-slow { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .legend { font-size: 12px; color: #94a3b8; line-height: 1.75; }
+  .legend b { color: #e2e8f0; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.82); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 900; }
+  .modal-bg.show { display: flex; }
+  .modal-box { width: 100%; max-width: 400px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+  .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(15,23,42,0.96); color: #fff; border: 1px solid #475569; padding: 10px 18px; border-radius: 9px; font-size: 13px; display: none; z-index: 999; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<div class="modal-bg" id="pwdModal" onclick="if(event.target===this) closePwdModal()">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px;font-size:16px;">修改后台密码</h3>
+    <div class="field"><label>当前密码</label><input id="m_old" type="password" placeholder="输入当前密码" /></div>
+    <div class="field"><label>新密码（至少 6 位）</label><input id="m_new1" type="password" placeholder="输入新密码" /></div>
+    <div class="field"><label>确认新密码</label><input id="m_new2" type="password" placeholder="再次输入新密码" /></div>
+    <div class="err" id="m_err" style="display:none;"></div>
+    <div class="row" style="margin-top:12px;margin-bottom:0;">
+      <button class="btn sub" style="flex:1;" onclick="closePwdModal()">取消</button>
+      <button class="btn" style="flex:1;" onclick="submitChangePwd()">确认修改</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN_KEY = 'ctl_tk_v3';
+const CLIENT_SALT = 'bgy_s1#';
+const NODE_U = 'aHR0cHM6Ly91ZGloZ2ZqenViZGxiamJiYWJkei5zdXBhYmFzZS5jbw==';
+const NODE_K = 'c2JfcHVibGlzaGFibGVfMk9LOXRieGd1eU5mR1ZyRWxycnBWQV9RNDY0UXhicA==';
+
+let authHash = loadToken();
+
+function getNode() {
+  return { url: atob(NODE_U), key: atob(NODE_K) };
+}
+
+function loadToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || '';
+  } catch (e) { return ''; }
+}
+
+function saveToken(hash, remember) {
+  authHash = hash;
+  try {
+    sessionStorage.setItem(TOKEN_KEY, hash);
+    if (remember) localStorage.setItem(TOKEN_KEY, hash);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch (e) {}
+}
+
+function clearToken() {
+  authHash = '';
+  try {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+  } catch (e) {}
+}
+
+// 纯 JS SHA-256（兼容 file:// 与 https://，全程不存不传明文密码）
+function sha256Hex(str) {
+  const utf8 = unescape(encodeURIComponent(str));
+  const data = [];
+  for (let i = 0; i < utf8.length; i++) data.push(utf8.charCodeAt(i));
+  const bitLen = data.length * 8;
+  data.push(0x80);
+  while ((data.length % 64) !== 56) data.push(0);
+  const hiLen = Math.floor(bitLen / 4294967296);
+  const loLen = bitLen >>> 0;
+  for (let s = 24; s >= 0; s -= 8) data.push((hiLen >>> s) & 0xff);
+  for (let s = 24; s >= 0; s -= 8) data.push((loLen >>> s) & 0xff);
+
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const rrot = (x, n) => (x >>> n) | (x << (32 - n));
+  const w = new Array(64);
+  for (let off = 0; off < data.length; off += 64) {
+    for (let i = 0; i < 16; i++) {
+      const j = off + i * 4;
+      w[i] = ((data[j] << 24) | (data[j+1] << 16) | (data[j+2] << 8) | data[j+3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = rrot(w[i-15], 7) ^ rrot(w[i-15], 18) ^ (w[i-15] >>> 3);
+      const s1 = rrot(w[i-2], 17) ^ rrot(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(v => v.toString(16).padStart(8, '0')).join('');
+}
+
+function hashPassword(pwd) {
+  return sha256Hex(String(pwd || '') + CLIENT_SALT);
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.style.display = 'none'; }, 1800);
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fmtTime(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getMonth()+1}-${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const MODE_MAP = {
+  normal:      ['正常',     'b-normal'],
+  hang:        ['无限转圈', 'b-hang'],
+  error:       ['加载502',  'b-error'],
+  fail_pick:   ['选图失败', 'b-fail_pick'],
+  block_save:  ['禁止保存', 'b-block_save'],
+  flaky:       ['随机抽风', 'b-flaky'],
+  blur_export: ['导出极糊', 'b-blur_export'],
+  slow:        ['卡顿降速', 'b-slow']
+};
+
+async function callRpc(fnName, payload) {
+  const node = getNode();
+  const baseUrl = node.url.replace(/\/+$/, '');
+  const headers = { 'Content-Type': 'application/json', 'apikey': node.key };
+  if (node.key.startsWith('eyJ')) headers['Authorization'] = 'Bearer ' + node.key;
+  const resp = await fetch(`${baseUrl}/rest/v1/rpc/${fnName}`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(data.message || data.hint || ('HTTP ' + resp.status));
+  return data;
+}
+
+function renderLogin(errMsg) {
+  document.getElementById('app').innerHTML = `
+    <div class="card" style="margin-top:48px;">
+      <h2 style="margin-bottom:10px;">管控台验证</h2>
+      <p class="meta" style="margin-top:0;margin-bottom:14px;">密码经本地 SHA-256 哈希加密后校验，不保存、不传输明文。</p>
+      ${errMsg ? `<div class="err">⚠️ ${esc(errMsg)}</div>` : ''}
+      <div class="field">
+        <label>访问密码</label>
+        <input id="f_pwd" type="password" placeholder="请输入管理密码" onkeydown="if(event.key==='Enter') doLogin()" />
+      </div>
+      <label class="chk-row">
+        <input id="f_rem" type="checkbox" checked />
+        <span>本机记住加密登录态（仅存哈希值，不存明文密码）</span>
+      </label>
+      <button class="btn" style="width:100%;padding:11px;" onclick="doLogin()">进入管控台</button>
+    </div>`;
+}
+
+async function doLogin() {
+  const pwd = document.getElementById('f_pwd').value.trim();
+  const rem = document.getElementById('f_rem').checked;
+  if (!pwd) { renderLogin('请输入密码'); return; }
+  const h = hashPassword(pwd);
+  saveToken(h, rem);
+  await loadList();
+}
+
+function logout() {
+  clearToken();
+  renderLogin();
+}
+
+function openPwdModal() {
+  document.getElementById('m_old').value = '';
+  document.getElementById('m_new1').value = '';
+  document.getElementById('m_new2').value = '';
+  document.getElementById('m_err').style.display = 'none';
+  document.getElementById('pwdModal').classList.add('show');
+}
+
+function closePwdModal() {
+  document.getElementById('pwdModal').classList.remove('show');
+}
+
+async function submitChangePwd() {
+  const oldP = document.getElementById('m_old').value.trim();
+  const n1 = document.getElementById('m_new1').value.trim();
+  const n2 = document.getElementById('m_new2').value.trim();
+  const errEl = document.getElementById('m_err');
+  const showErr = (t) => { errEl.textContent = '⚠️ ' + t; errEl.style.display = 'block'; };
+  if (!oldP || !n1) return showErr('请填写当前密码和新密码');
+  if (n1.length < 6) return showErr('新密码至少需要 6 位');
+  if (n1 !== n2) return showErr('两次输入的新密码不一致');
+  try {
+    const oldH = hashPassword(oldP);
+    const newH = hashPassword(n1);
+    await callRpc('admin_change_pwd', { p_old_hash: oldH, p_new_hash: newH });
+    const keepLocal = !!localStorage.getItem(TOKEN_KEY);
+    saveToken(newH, keepLocal);
+    closePwdModal();
+    toast('✅ 后台密码已更新');
+  } catch (e) {
+    showErr(e.message || '修改失败');
+  }
+}
+
+async function loadList() {
+  try {
+    const list = await callRpc('admin_list_devices', { p_hash: authHash });
+    renderList(Array.isArray(list) ? list : []);
+  } catch (e) {
+    clearToken();
+    renderLogin(e.message || '验证失败，请重试');
+  }
+}
+
+async function updateDevice(id, mode, customDelay) {
+  const rmEl = document.getElementById('rm_' + id);
+  const dlEl = document.getElementById('dl_' + id);
+  const remark = rmEl ? rmEl.value : undefined;
+  const delay = customDelay !== undefined ? customDelay : (dlEl ? Number(dlEl.value) : 10);
+  try {
+    await callRpc('admin_update_device', {
+      p_hash: authHash,
+      p_id: id,
+      p_mode: mode,
+      p_remark: remark !== undefined ? remark : null,
+      p_delay: Math.max(3, Math.min(30, delay || 10))
+    });
+    toast('✅ 已切换：' + (MODE_MAP[mode] ? MODE_MAP[mode][0] : mode));
+    loadList();
+  } catch (e) {
+    alert('更新失败：' + e.message);
+  }
+}
+
+async function delDevice(id) {
+  if (!confirm('删除这条设备记录？')) return;
+  try {
+    await callRpc('admin_delete_device', { p_hash: authHash, p_id: id });
+    toast('已删除');
+    loadList();
+  } catch (e) {
+    alert('删除失败：' + e.message);
+  }
+}
+
+function renderList(list) {
+  const modeKeys = ['normal', 'hang', 'error', 'fail_pick', 'block_save', 'flaky', 'blur_export', 'slow'];
+  let html = `
+    <div class="top">
+      <h2>访客设备 (${list.length})</h2>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" onclick="loadList()">刷新</button>
+        <button class="btn warn" onclick="openPwdModal()">改密码</button>
+        <button class="btn sub" onclick="logout()">退出</button>
+      </div>
+    </div>`;
+
+  if (!list.length) {
+    html += `<div class="card meta">暂无访客记录。用手机打开一次测试页或主页后，点「刷新」查看。</div>`;
+  }
+
+  for (const x of list) {
+    const curMode = MODE_MAP[x.mode] ? x.mode : 'normal';
+    const [lbl, cls] = MODE_MAP[curMode];
+    const id = esc(x.device_id);
+    const btnsHtml = modeKeys.map(k =>
+      `<button class="mbtn ${curMode === k ? 'on-' + k : ''}" onclick="updateDevice('${id}','${k}')">${MODE_MAP[k][0]}</button>`
+    ).join('');
+
+    html += `
+      <div class="card">
+        <div class="row">
+          <input id="rm_${id}" type="text" value="${esc(x.remark || '')}" placeholder="输入备注（如：某某同事）" />
+          <button class="btn" onclick="updateDevice('${id}','${curMode}')">存备注</button>
+          <button class="del" onclick="delDevice('${id}')">删</button>
+        </div>
+        <div class="meta">
+          <b>机型：</b>${esc(x.model || '未知')} (${esc(x.screen || '-')}) <span class="badge ${cls}">${lbl}</span><br/>
+          <b>IP与归属：</b>${esc(x.ip || '未知')} ${x.loc ? '· ' + esc(x.loc) : ''}<br/>
+          <b>最近访问：</b>${fmtTime(x.last_seen)} · 累计 ${x.visits || 1} 次 · ID: ${id.slice(0, 12)}
+        </div>
+        <div class="modes">${btnsHtml}</div>
+        ${curMode === 'slow' ? `
+        <div class="delay-row">
+          <span>开屏卡顿秒数 (3~30秒)：</span>
+          <input id="dl_${id}" type="number" min="3" max="30" value="${x.delay || 10}" />
+          <button class="btn sub" style="padding:5px 10px;" onclick="updateDevice('${id}','slow')">改秒数</button>
+        </div>` : `<input id="dl_${id}" type="hidden" value="${x.delay || 10}" />`}
+      </div>`;
+  }
+
+  html += `
+    <div class="card legend">
+      <b>档位说明：</b><br/>
+      · <b>无限转圈</b>：白屏持续加载，永远进不去<br/>
+      · <b>加载502</b>：零闪屏直接显示白底黑字 Nginx 502 崩溃页<br/>
+      · <b>选图失败</b>：能进页面，点选照片时提示图片解码异常<br/>
+      · <b>禁止保存</b>：填完点保存/全屏/拼图时报画布内存溢出<br/>
+      · <b>随机抽风</b>：选图约 45% 失败、保存约 75% 报错，偶尔成功<br/>
+      · <b>导出极糊</b>：全程不报错，保存出来的图片自动严重发糊<br/>
+      · <b>卡顿降速</b>：开屏和保存分别强制排队转圈等待
+    </div>`;
+
+  document.getElementById('app').innerHTML = html;
+}
+
+if (authHash) loadList();
+else renderLogin();
+</script>
+</body>
+</html>
